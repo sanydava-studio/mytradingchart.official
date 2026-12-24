@@ -1,0 +1,54 @@
+name: Update news calendar
+
+# Kinukuha ang economic calendar (Forex Factory) kada oras at sine-save bilang news.json sa website.
+# Doon na kumukuha ang server (Cloudflare) para hindi ma-block.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get calendar
+        run: |
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          curl -fsSL -A "$UA" https://nfs.faireconomy.media/ff_calendar_thisweek.json -o tw.json || echo "[]" > tw.json
+          sleep 3
+          curl -fsSL -A "$UA" https://nfs.faireconomy.media/ff_calendar_nextweek.json -o nw.json || echo "[]" > nw.json
+          python3 - <<'PY'
+          import json
+          out=[]
+          for f in ('tw.json','nw.json'):
+              try:
+                  j=json.load(open(f))
+                  if isinstance(j,list): out+=j
+              except Exception: pass
+          if len(out) < 5:
+              print('Calendar not available now; keeping old news.json'); raise SystemExit(0)
+          json.dump(out, open('news.json','w'), separators=(',',':'))
+          print('events:', len(out))
+          PY
+          rm -f tw.json nw.json
+
+      - name: Save
+        run: |
+          if [ -f news.json ] && [ -n "$(git status --porcelain news.json)" ]; then
+            git config user.name "news-bot"
+            git config user.email "news-bot@users.noreply.github.com"
+            git add news.json
+            git commit -m "Update news calendar"
+            git push
+          else
+            echo "No change"
+          fi
