@@ -1,0 +1,16 @@
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0a0f1c;color:#dfe5f2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#0d1424;border-bottom:1px solid #1b2540;padding:14px max(16px,5vw)}
+header a{display:inline-flex;align-items:center;gap:10px;color:#e4e9f4;text-decoration:none;font-weight:800;font-size:17px}
+header a b{color:#ff7a1a}header svg{width:30px;height:30px}
+main{max-width:780px;margin:0 auto;padding:28px max(16px,5vw) 60px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0 0 6px;letter-spacing:-.4px}
+.meta{color:#8792ad;font-size:14px;margin:0 0 22px}
+.note{background:#151d33;border:1px solid #26324f;border-left:4px solid #ff7a1a;border-radius:10px;padding:14px 16px;margin:18px 0;color:#c9d2e8}
+h2{font-size:20px;margin:32px 0 8px;letter-spacing:-.2px}
+p,li{color:#c9d2e8}ul{padding-left:22px}li{margin:5px 0}
+a{color:#ff9a4d}strong{color:#eef2fa}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+td,th{border-bottom:1px solid #1f2a45;padding:9px 8px;text-align:left;vertical-align:top}th{color:#eef2fa}
+footer{border-top:1px solid #1b2540;color:#6f7a99;font-size:13px;padding:18px max(16px,5vw);text-align:center}
+footer a{color:#8fa0c8}
